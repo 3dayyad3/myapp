@@ -1,7 +1,11 @@
-from app import app 
+from flask import Flask, jsonify 
  
-def test_health(): 
-    client = app.test_client() 
-    resp = client.get("/health") 
-    assert resp.status_code == 200 
-    assert resp.get_json()["status"] == "ok" 
+app = Flask(__name__) 
+ 
+@app.route("/") 
+def index(): 
+    return jsonify(message="Versi 1: Halo dari pipeline CI/CD!") 
+ 
+@app.route("/health") 
+def health(): 
+    return jsonify(status="ok") 
